@@ -1,0 +1,13 @@
+{
+  "name": "vertebrados-3d-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web app educativa e interactiva sobre vertebrados en 3D.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "serve": "python3 -m http.server 4173"
+  },
+  "dependencies": {
+    "@google/model-viewer": "^4.2.0"
+  }
+}

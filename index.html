@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Web app educativa e interactiva para explorar vertebrados en 3D: peces, anfibios, reptiles, aves y mamiferos."
+    />
+    <title>Vertebrados en 3D</title>
+    <link rel="icon" type="image/png" href="./assets/images/brand/app-logo-mark.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./vendor/model-viewer.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="./assets/images/brand/app-logo-mark.png" alt="" />
+          <div>
+            <h1>Vertebrados en 3D</h1>
+            <p>Explora la vida con columna vertebral</p>
+          </div>
+        </div>
+        <nav class="top-actions" aria-label="Secciones principales">
+          <button class="icon-nav active" type="button" data-scroll-target="world-view">
+            <span>Galería</span>
+          </button>
+          <button class="icon-nav" type="button" data-scroll-target="details-strip">
+            <span>Biblioteca</span>
+          </button>
+          <button class="icon-nav" type="button" data-scroll-target="challenge-panel">
+            <span>Retos</span>
+          </button>
+          <button class="icon-nav" type="button" data-scroll-target="collection-panel">
+            <span>Colección</span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar left-panel" aria-label="Mundos vertebrados">
+          <section class="panel worlds-panel">
+            <div class="panel-heading">
+              <span class="heading-kicker">Mundos</span>
+              <strong>Vertebrados</strong>
+            </div>
+            <div id="world-list" class="world-list"></div>
+          </section>
+
+          <section id="collection-panel" class="panel collection-panel">
+            <div class="panel-heading compact">
+              <span class="heading-kicker">Colección</span>
+              <strong>Insignias</strong>
+            </div>
+            <div id="badge-row" class="badge-row"></div>
+            <div class="progress-card">
+              <div class="progress-label">
+                <span>Entiendo los vertebrados</span>
+                <strong id="progress-percent">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+              </div>
+              <small id="progress-note">Completa mundos y retos para subir tu progreso.</small>
+            </div>
+          </section>
+        </aside>
+
+        <section class="main-stage" aria-label="Explorador principal">
+          <section id="world-view" class="viewer-panel">
+            <div class="viewer-bg" id="viewer-bg"></div>
+            <div class="viewer-topline">
+              <div>
+                <span id="world-label" class="eyebrow"></span>
+                <h2 id="world-title"></h2>
+                <p id="world-subtitle"></p>
+              </div>
+              <div class="mode-switch" id="mode-switch" role="tablist" aria-label="Modo de vista"></div>
+            </div>
+
+            <div class="viewer-wrap">
+              <model-viewer
+                id="model-viewer"
+                class="animal-viewer"
+                camera-controls
+                auto-rotate
+                touch-action="pan-y"
+                shadow-intensity="0.8"
+                exposure="1"
+                field-of-view="30deg"
+                interaction-prompt="auto"
+                ar-status="not-presenting"
+                alt="Modelo 3D de vertebrado"
+              ></model-viewer>
+              <div id="hotspots" class="hotspot-layer" aria-label="Puntos de aprendizaje"></div>
+              <div id="internal-overlay" class="internal-overlay" hidden>
+                <img id="internal-overlay-img" src="" alt="" />
+                <div>
+                  <span>Vista interna</span>
+                  <strong id="internal-overlay-title"></strong>
+                </div>
+              </div>
+              <div id="viewer-status" class="viewer-status">Cargando modelo 3D...</div>
+            </div>
+
+            <div class="viewer-toolbar" aria-label="Herramientas del modelo">
+              <button type="button" data-action="rotate">
+                <img src="./assets/images/ui_controls/rotate-model.png" alt="" />
+                <span>Rotar</span>
+              </button>
+              <button type="button" data-action="focus">
+                <img src="./assets/images/ui_controls/isolate-focus.png" alt="" />
+                <span>Aislar</span>
+              </button>
+              <button type="button" data-action="layers">
+                <img src="./assets/images/ui_controls/layers-visibility.png" alt="" />
+                <span>Capas</span>
+              </button>
+              <button type="button" data-action="reset">
+                <img src="./assets/images/ui_controls/reset-view.png" alt="" />
+                <span>Restablecer</span>
+              </button>
+              <button type="button" data-action="screenshot">
+                <img src="./assets/images/ui_controls/screenshot-camera.png" alt="" />
+                <span>Captura</span>
+              </button>
+              <a id="download-model" class="toolbar-link" download>
+                <img src="./assets/images/ui_controls/export-3d.png" alt="" />
+                <span>Exportar 3D</span>
+              </a>
+            </div>
+          </section>
+
+          <section id="details-strip" class="bottom-grid">
+            <article class="panel detail-gallery">
+              <div class="panel-heading compact">
+                <span class="heading-kicker">Adaptaciones</span>
+                <strong id="detail-gallery-title">Rasgos clave</strong>
+              </div>
+              <div id="detail-tiles" class="detail-tiles"></div>
+            </article>
+
+            <article class="panel comparator-panel">
+              <div class="panel-heading compact">
+                <span class="heading-kicker">Super herramienta</span>
+                <strong>Comparador</strong>
+              </div>
+              <div class="compare-card">
+                <div id="compare-a" class="compare-animal"></div>
+                <div class="versus">VS</div>
+                <div id="compare-b" class="compare-animal"></div>
+              </div>
+              <p id="compare-copy" class="microcopy"></p>
+              <button id="compare-next" class="primary-button" type="button">Cambiar comparación</button>
+            </article>
+          </section>
+        </section>
+
+        <aside class="sidebar right-panel" aria-label="Detalles y reto activo">
+          <section class="panel anatomy-panel">
+            <div class="panel-heading compact">
+              <span class="heading-kicker">Detalle anatómico</span>
+              <strong id="detail-title"></strong>
+            </div>
+            <div class="detail-card">
+              <img id="detail-image" src="" alt="" />
+              <div>
+                <p id="detail-summary"></p>
+                <dl id="detail-facts" class="facts-list"></dl>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel note-panel">
+            <div class="panel-heading compact">
+              <span class="heading-kicker">Idea clave</span>
+              <strong>Micro aprendizaje</strong>
+            </div>
+            <p id="idea-copy"></p>
+            <p id="fun-fact" class="fun-fact"></p>
+          </section>
+
+          <section id="challenge-panel" class="panel challenge-panel">
+            <div class="panel-heading compact">
+              <span class="heading-kicker">Mini reto</span>
+              <strong id="challenge-title"></strong>
+            </div>
+            <img id="challenge-image" class="challenge-image" src="" alt="" />
+            <div class="challenge-control">
+              <label id="challenge-label" for="challenge-slider"></label>
+              <input id="challenge-slider" type="range" min="0" max="100" value="50" />
+              <div class="challenge-meter">
+                <span>0</span>
+                <span id="challenge-value">50</span>
+                <span>100</span>
+              </div>
+            </div>
+            <p id="challenge-feedback" class="challenge-feedback"></p>
+            <button id="complete-challenge" class="primary-button" type="button">Registrar avance</button>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
